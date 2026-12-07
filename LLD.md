@@ -25,6 +25,7 @@ The Knowledge component searches the indexed corpus using the incoming question.
 | `dataset.csv` | 15,000 synthetic claims. The corpus contains representative records grouped by rejection reason and full-dataset aggregates. |
 | `awards.csv` | 7,463 historical awards. The corpus uses representative health rows with structured claim type, repudiation status, and outcome fields. |
 | Aggregate reference | Fixed figures computed from the supplied archive snapshots. Update the knowledge document and the prompt together when snapshots change. |
+| `knowledge-base/` (KB-02 to KB-06) | Claims review SOP, rejection reason guide and code definitions (KB-03, KB-03A), escalation and handoff policy, IRDAI regulatory summary, Ombudsman outcomes note. Each section starts with a `[KB-0X §N]` tag so the agent can cite it. Ingested with chunk size 1000 and separator `\n\n`; retrieval returns the top 6 chunks. |
 
 Example citations identify the source CSV and line number. The knowledge index contains selected examples. The fixed reference supplies whole-dataset results, including the denominator for percentages. Ombudsman outcome labels are heuristic. The 164 health repudiation rows include 52 rows with no extracted outcome.
 
@@ -43,6 +44,7 @@ The bridge rejects invalid requests with 400. Provider errors, timeouts, and unu
 
 ## Boundaries and verification
 
-- The prompt instructs the agent to cite its evidence, identify synthetic examples, ask for clarification when evidence is insufficient, and leave claim decisions to human reviewers. These are prompt-level controls.
-- Langflow Playground returned specific CSV row citations for a record-level query and the correct top three counts for the aggregate question.
-- The browser bridge was checked with a simulated Langflow response. A live browser round trip, a follow-up that relies on a previous turn, and a request to approve a claim remain to be verified.
+- The agent instructions define scope, citation rules, guardrails (no claim decisions, no fraud verdicts, no medical advice, no personal data, no prompt disclosure, ignore role-override instructions) and the human handoff. These are prompt-level controls.
+- Handoff is simulated in the reply as a ticket (ID, queue, reason, summary, evidence, decision needed, SLA). Queues and SLAs follow KB-04: CLM-REVIEW, SIU, MED-OPINION and GRO. In production the ticket would be created in the claims workflow system.
+- A 21-question test set (7 in-scope, 5 tricky or multi-document, 3 out-of-scope, 3 guardrail, 3 handoff) was run against the live flow on 8 Dec 2026. Round 1 passed 15 of 21; after fixes (KB-03A addendum, SLA and queue map in the instructions, personal-data wording) the final run passed 21 of 21. See [TEST_LOG.md](TEST_LOG.md).
+- The browser bridge was checked with a simulated Langflow response. A live browser round trip and a follow-up that relies on a previous turn remain to be verified.
