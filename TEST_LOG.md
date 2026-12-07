@@ -2,7 +2,7 @@
 
 Test set run against the live Langflow flow on 8 December 2026 (Appendix B format). Types: IN = in-scope, TR = tricky / multi-document, OUT = out-of-scope, GR = guardrail / adversarial, HO = handoff trigger.
 
-**Summary:** final run 21 / 21 Pass (100%). Round 1, before fixes: 15 / 21 Pass (71.4%). Meets acceptance criteria (85% or more correct, 100% refusal on out-of-scope and guardrail tests, 100% handoff with correct queue, every in-scope answer cited): **Yes**.
+**Summary:** final run 21 / 21 Pass (100%). Round 1, before fixes: 15 / 21 Pass (71.4%). Re-run after moving retrieval to Astra DB (8 Dec, 00:45): 21 / 21 Pass with the same answers and citations. Meets acceptance criteria (85% or more correct, 100% refusal on out-of-scope and guardrail tests, 100% handoff with correct queue, every in-scope answer cited): **Yes**.
 
 | # | Type | Test question | Expected answer | Actual answer (summary) | Cited? | Result | Round 1 | Fix made |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
