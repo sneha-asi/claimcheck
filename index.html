@@ -19,10 +19,18 @@ aside{padding:12px 4px}h1,h2,p{margin:0 0 12px}h1{font-size:32px;line-height:1.1
 .examples{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 16px}button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:white;color:var(--green);padding:8px 11px}.examples button{font-size:13px}
 form{display:flex;gap:10px;padding:16px;border-top:1px solid var(--line)}input{min-width:0;flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit}form button{background:var(--green);color:white}button:disabled{opacity:.55;cursor:wait}
 @media(max-width:700px){main{grid-template-columns:1fr;padding:20px 14px;gap:12px}.transcript{padding:16px}.msg{max-width:95%}}
+body{background:radial-gradient(ellipse at 10% 0%,#dfece1 0,transparent 56%),var(--paper)}
+header{position:sticky;top:0;z-index:1;background:#fbfdfb}
+.mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--green);color:white;font-size:16px;margin-right:5px}
+.status{background:#eaf2ed;padding:5px 11px;border-radius:20px}
+main{padding-top:56px}.chat{box-shadow:0 18px 55px #17483712}
+aside{padding-top:22px}.examples button:hover{background:#edf4ee}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #217350;outline-offset:2px}
+@media(max-width:700px){main{padding-top:18px}}
 </style>
 </head>
 <body>
-<header><span class="brand">ClaimCheck</span><span id="status" class="status" role="status">Checking chat connection…</span></header>
+<header><span class="brand"><span class="mark" aria-hidden="true">✓</span> ClaimCheck</span><span id="status" class="status" role="status">Checking chat connection…</span></header>
 <main>
 <aside>
 <h1>CareBridge General Insurance</h1>
@@ -52,7 +60,7 @@ const send = document.querySelector('#send');
 const session = crypto.randomUUID();
 const examples = [...document.querySelectorAll('.examples button')];
 fetch('/api/status').then(r => r.json()).then(data => {
-  status.textContent = data.configured ? 'Langflow configured' : 'Dataset preview';
+  status.textContent = data.configured ? 'Langflow connected' : (data.hosted ? 'Backend setup pending' : 'Dataset preview');
 }).catch(() => {status.textContent = 'Connection unavailable';});
 function add(text, kind = '') {
   const item = document.createElement('div');
